@@ -1,32 +1,62 @@
 # 당근 광고 MCP 활용 가이드
 
-당근이 공식 제공하는 [당근 광고 MCP](https://business.daangn.com/insights/b4ff5ccf-ed98-4784-a88d-686b9b358aae/%EB%8B%B9%EA%B7%BC-%EA%B4%91%EA%B3%A0-MCP-%EC%86%8C%EA%B0%9C)를 연결하는 방법과, 마케터가 바로 쓸 수 있는 질문을 모았습니다.
+당근 광고를 AI와 대화하며 확인할 수 있는 **당근 광고 MCP**의 연결 방법과, 마케터가 바로 쓸 수 있는 질문을 모았습니다.
 
-> 개인이 정리한 비공식 가이드입니다. 당근 광고 MCP는 당근이 만들고 운영하며, 이 저장소에는 당근의 코드가 들어 있지 않습니다.
+**[당근 공식 가이드 보기](https://businessdaangn.gitbook.io/business.daangn/ads-pro/tools/mcp)**
+
+> 개인이 공식 가이드를 보고 정리한 비공식 자료입니다. 당근 광고 MCP는 당근이 만들고 운영하며, 이 저장소에는 당근의 코드가 들어 있지 않습니다. 내용이 다르면 공식 가이드가 맞습니다. (2026년 12월 기준)
 
 ## 한눈에 보기
 
 | 항목 | 내용 |
 | --- | --- |
 | 서버 주소 | `https://ads-mcp.kr.karrotmarket.com/mcp` |
-| 지원하는 AI | ChatGPT, Claude, Codex |
-| 로그인 | 당근비즈니스 계정 (API 키 필요 없음) |
-| 볼 수 있는 것 | 광고 계정과 잔액, 집행 중인 광고, 기간별 성과 |
-| 조회 기간 | 최근 13개월 |
+| 지원하는 AI | Claude, ChatGPT, Codex |
+| 필요한 것 | 당근비즈니스 계정. API 키는 필요 없음 |
+| 쓸 수 있는 계정 | 간편모드, 전문가모드 |
+| 볼 수 있는 것 | 광고 계정과 잔액, 캠페인·광고그룹·소재의 설정과 상태, 기간별 성과 |
 
-2026년 12월에 당근의 공개 안내를 보고 정리했습니다. 출시 때는 조회와 분석 기능부터 제공했고, 광고 생성과 수정은 단계적으로 넓힐 계획이라고 합니다.
+## 아직 안 되는 것
+
+- 광고를 만들거나 수정할 수 없습니다. 지금은 조회만 됩니다.
+- 소재 이미지와 썸네일은 볼 수 없습니다.
+- 지역별 성과는 다른 기준과 섞어 볼 수 없습니다.
+- 성별, 연령 같은 세부 기준은 한 번에 2개까지만 묶을 수 있습니다.
+- 1초에 2번까지만 조회할 수 있습니다. 조회가 막히면 잠시 기다리거나 기간과 계정을 줄이세요.
+
+연결해도 내 계정에 원래 있던 권한만큼만 볼 수 있습니다.
 
 ## 연결하기
 
-**Claude 앱과 웹:** 커넥터 설정에서 사용자 지정 커넥터를 추가하고 서버 주소를 넣은 뒤, 당근비즈니스 계정으로 로그인합니다.
+### Claude 앱, 웹
 
-**Claude Code:** 아래 명령을 실행한 뒤 `/mcp`에서 로그인합니다.
+1. **설정 > 커넥터 > 추가**를 누릅니다.
+2. 이름에 `karrot-ads-mcp`, URL에 서버 주소를 넣습니다.
+3. **연결**을 누르고 당근비즈니스 계정으로 로그인합니다.
+
+### ChatGPT 웹
+
+1. **설정 > 보안 및 로그인**에서 개발자 모드를 켭니다.
+2. **설정 > 플러그인 > +**에서 사용자 지정 MCP 서버를 만듭니다.
+3. 이름과 서버 주소를 넣고 인증은 **OAuth**를 고릅니다.
+4. 당근비즈니스 계정으로 로그인한 뒤 새 대화에서 사용합니다.
+
+ChatGPT 데스크톱 앱은 메뉴가 조금 다릅니다. [공식 가이드](https://businessdaangn.gitbook.io/business.daangn/ads-pro/tools/mcp)를 참고하세요.
+
+### Claude Code
 
 ```bash
-claude mcp add --transport http daangn-ads https://ads-mcp.kr.karrotmarket.com/mcp
+claude mcp add --transport http karrot-ads-mcp https://ads-mcp.kr.karrotmarket.com/mcp
 ```
 
-**ChatGPT 웹:** [플러그인 화면](https://chatgpt.com/plugins)에서 **+** > **Add custom MCP server**를 고르고 서버 주소를 넣은 뒤 로그인합니다. 요금제나 회사 설정에 따라 메뉴가 보이지 않을 수 있습니다.
+실행한 뒤 `/mcp`에서 **Authenticate**를 골라 로그인합니다.
+
+### Codex
+
+```bash
+codex mcp add karrot-ads-mcp --url https://ads-mcp.kr.karrotmarket.com/mcp
+codex mcp login karrot-ads-mcp
+```
 
 ## 바로 쓰는 질문
 
